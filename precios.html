@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifas Dreambus | Exclusividad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-brillante: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-marmol-negro-diseno-interiores-abstracto_24076-474.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+
+        h1, h2, h3, p, span, a, th, td {
+            color: var(--oro);
+        }
+
+        /* ENCABEZADO */
+        header {
+            border-bottom: 1px solid var(--oro);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-pequeno {
+            height: 80px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            margin: 0 !important;
+            font-size: 1.8rem !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--oro-brillante);
+            color: white !important;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenedor-principal {
+            padding: 60px 20px 100px;
+            min-height: 60vh;
+        }
+
+        .contenedor-principal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #ccc;
+        }
+
+        /* TABLA PREMIUM */
+        .tabla-contenedor {
+            max-width: 900px;
+            margin: 0 auto 20px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid var(--oro);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.15);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--oro-brillante);
+            text-transform: uppercase;
+        }
+
+        tr {
+            transition: 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .col-precio {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nota {
+            font-style: italic;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 50px;
+        }
+
+        /* BUSCADOR VIP INTEGRADO */
+        .search-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 900px;
+            border: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-around;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .search-bar input,
+        .search-bar select {
+            background: transparent;
+            border: 1px solid var(--oro);
+            padding: 10px;
+            border-radius: 3px;
+            width: 25%;
+            color: var(--oro);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .search-bar select option {
+            background-color: #111;
+            color: var(--oro);
+            padding: 10px;
+        }
+
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(70%) sepia(80%) saturate(400%) hue-rotate(5deg) brightness(100%) contrast(100%);
+            cursor: pointer;
+        }
+
+        .search-bar button {
+            background: var(--oro);
+            color: black !important;
+            border: 1px solid var(--oro);
+            font-weight: bold;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            border-radius: 3px;
+        }
+
+        .search-bar button:hover {
+            background: white;
+            border-color: white;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            padding: 60px 10%;
+            background: rgba(0,0,0,0.95);
+            border-top: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .footer-column { margin-bottom: 20px; }
+
+        /* CLASES PARA ANIMACIÓN */
+        .oculto {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="img/logotipo.jpeg" alt="Dreambus Logo" class="logo-pequeno">
+            <h1>DREAMBUS</h1>
+        </div>
+        <nav>
+            <a href="dream.html">Inicio</a>
+            <a href="dream.html#servicios">Servicios</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="dream.html#flota">Nuestra Flota</a>
+            <a href="quienes somos.html">Quiénes Somos</a>
+            <a href="dream.html#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="contenedor-principal">
+        <h2 class="oculto">Tarifas Oficiales</h2>
+        <p class="subtitulo oculto">Precios promocionales de apertura por tiempo limitado.</p>
+
+        <div class="tabla-contenedor oculto">
+            <table>
+                <tr>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Precio por Trayecto</th>
+                </tr>
+                <tr>
+                    <td>Huércal-Overa</td>
+                    <td>Madrid</td>
+                    <td class="col-precio">33.21€</td>
+                </tr>
+                <tr>
+                    <td>Huércal-Overa</td>
+                    <td>Barcelona</td>
+                    <td class="col-precio">46.31€</td>
+                </tr>
+                <tr>
+                    <td>Huércal-Overa</td>
+                    <td>Sevilla</td>
+                    <td class="col-precio">31.00€</td>
+                </tr>
+                <tr>
+                    <td>Huércal-Overa</td>
+                    <td>Santiago de Compostela</td>
+                    <td class="col-precio">72.07€</td>
+                </tr>
+            </table>
+        </div>
+
+        <p class="nota oculto">* Tarifas fijas por trayecto válidas en campaña de lanzamiento y sujetas a disponibilidad de plazas.</p>
+        
+        <form action="resultados.html" method="GET" class="search-bar oculto">
+            
+            <select name="origen" required title="Selecciona Origen">
+                <option value="" disabled selected>📍 Selecciona Origen</option>
+                <option value="Huércal-Overa">Huércal-Overa</option>
+                <option value="Madrid">Madrid</option>
+                <option value="Barcelona">Barcelona</option>
+                <option value="Sevilla">Sevilla</option>
+                <option value="Santiago de Compostela">Santiago de Compostela</option>
+            </select>
+
+            <select name="destino" required title="Selecciona Destino">
+                <option value="" disabled selected>📍 Selecciona Destino</option>
+                <option value="Huércal-Overa">Huércal-Overa</option>
+                <option value="Madrid">Madrid</option>
+                <option value="Barcelona">Barcelona</option>
+                <option value="Sevilla">Sevilla</option>
+                <option value="Santiago de Compostela">Santiago de Compostela</option>
+            </select>
+
+            <input type="date" name="fecha" required title="Selecciona Fecha">
+            <button type="submit">BUSCAR PASAJES</button>
+        </form>
+
+    </div>
+
+    <footer id="contacto">
+        <div class="footer-column">
+            <h3>DREAMBUS S.L.</h3>
+            <p><b>Sede Operativa:</b> C/ Pedro Martínez Fernández, 23</p>
+            <p>04693 Huércal-Overa (Almería)</p>
+            <p><b>Administradoras:</b> Paula García y Gabriela Belmonte</p>
+        </div>
+        <div class="footer-column">
+            <h4>Información Legal</h4>
+            <p>NIF: B-04876543</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada, index) => {
+                    if (entrada.isIntersecting) {
+                        setTimeout(() => {
+                            entrada.target.classList.add('mostrar');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.oculto').forEach((el) => observador.observe(el));
+        });
+    </script>
+</body>
+</html>

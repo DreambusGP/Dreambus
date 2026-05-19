@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flota en Vivo | Dreambus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+:root {
+    --oro:#D4AF37;
+}
+
+body {
+    margin:0;
+    font-family:Montserrat;
+    background:black;
+    color:var(--oro);
+}
+
+/* HEADER */
+header {
+    padding:20px;
+    border-bottom:1px solid var(--oro);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a {
+    color:var(--oro);
+    text-decoration:none;
+}
+
+/* MAPA */
+#mapa {
+    height:90vh;
+}
+
+/* PANEL */
+.panel {
+    position:absolute;
+    top:80px;
+    left:20px;
+    background:black;
+    padding:15px;
+    border:1px solid var(--oro);
+    width:260px;
+    z-index:1000;
+}
+
+.bus {
+    margin-bottom:10px;
+    border-bottom:1px solid rgba(212,175,55,0.2);
+    padding-bottom:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DREAMBUS · FLOTA EN VIVO</h1>
+    <a href="dream.html">← Volver</a>
+</header>
+
+<div id="mapa"></div>
+
+<div class="panel" id="panel">
+    <h3>Estado de buses</h3>
+</div>
+
+<script>
+
+// BASE: Huércal-Overa
+const base = [37.390, -1.943];
+
+const mapa = L.map('mapa').setView(base,6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
+
+// ICONOS
+const iconoBus = L.icon({
+    iconUrl:'https://cdn-icons-png.flaticon.com/512/3448/3448339.png',
+    iconSize:[32,32]
+});
+
+const iconoBase = L.icon({
+    iconUrl:'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+    iconSize:[28,28]
+});
+
+// BASE
+L.marker(base,{icon:iconoBase})
+.addTo(mapa)
+.bindPopup("Base Dreambus · Huércal-Overa");
+
+// BUSES (RUTAS PRO)
+let buses = [
+{
+    nombre:"Madrid → Base",
+    ruta:[[40.4168,-3.7038],[39,-2],[38,-2.5],base]
+},
+{
+    nombre:"Barcelona → Base",
+    ruta:[[41.38,2.16],[41,0.5],[40,-1],[39,-1.5],base]
+},
+{
+    nombre:"Sevilla → Base",
+    ruta:[[37.38,-5.98],[37.5,-4],[37.4,-3],base]
+},
+{
+    nombre:"Santiago → Base",
+    ruta:[[42.87,-8.54],[42,-6],[41,-5],[40,-4],[39,-3],base]
+}
+];
+
+let panel = document.getElementById("panel");
+
+buses.forEach(bus => {
+
+    let marker = L.marker(bus.ruta[0],{icon:iconoBus}).addTo(mapa);
+
+    L.polyline(bus.ruta,{
+        color:"#D4AF37",
+        dashArray:"5"
+    }).addTo(mapa);
+
+    let progreso = 0;
+    let velocidad = 0.0008 + Math.random()*0.001;
+
+    let div = document.createElement("div");
+    div.className="bus";
+    panel.appendChild(div);
+
+    function mover(){
+
+        let tramo = Math.floor(progreso*(bus.ruta.length-1));
+        let t = (progreso*(bus.ruta.length-1)) % 1;
+
+        let p1 = bus.ruta[tramo];
+        let p2 = bus.ruta[tramo+1] || p1;
+
+        let lat = p1[0] + (p2[0]-p1[0])*t;
+        let lng = p1[1] + (p2[1]-p1[1])*t;
+
+        marker.setLatLng([lat,lng]);
+
+        let restante = (1 - progreso) / velocidad;
+        let minutos = Math.floor(restante / 60);
+
+        div.innerHTML = `
+            <strong>${bus.nombre}</strong><br>
+            ETA: ${minutos} min
+        `;
+
+        progreso += velocidad;
+
+        if(progreso < 1){
+            requestAnimationFrame(mover);
+        } else {
+            div.innerHTML += "<br><span style='color:#00ff88'>Llegado</span>";
+        }
+    }
+
+    mover();
+});
+
+</script>
+
+</body>
+</html>

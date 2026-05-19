@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de Búsqueda | Dreambus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-brillante: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-marmol-negro-diseno-interiores-abstracto_24076-474.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+
+        h1, h2, h3, p, span, a {
+            color: var(--oro);
+        }
+
+        header {
+            border-bottom: 1px solid var(--oro);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-pequeno {
+            height: 80px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            margin: 0 !important;
+            font-size: 1.8rem !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--oro-brillante);
+            color: white !important;
+        }
+
+        .main-container {
+            padding: 50px 10% 100px;
+        }
+
+        .ticket-card {
+            background: rgba(0,0,0,0.85);
+            border: 1px solid var(--oro);
+            border-radius: 6px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-comprar {
+            background: var(--oro);
+            color: black !important;
+            border: 1px solid var(--oro);
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background: white;
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        .modal-pago {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+        }
+
+        .modal-pago.activo {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 2px solid var(--oro);
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 30px rgba(212,175,55,0.3);
+            position: relative;
+        }
+
+        .oculto { opacity: 0; transform: translateY(30px); transition: 0.6s ease-out; }
+        .mostrar { opacity: 1; transform: translateY(0); }
+
+        footer {
+            padding: 60px 10%;
+            background: rgba(0,0,0,0.95);
+            border-top: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+        .footer-column { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="img/logotipo.jpeg" alt="Dreambus Logo" class="logo-pequeno">
+            <h1>DREAMBUS</h1>
+        </div>
+        <nav>
+            <a href="dream.html">Inicio</a>
+            <a href="dream.html#servicios">Servicios</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="nuestra-flota.html">Flota</a>
+            <a href="quienes somos.html">Quiénes Somos</a>
+            <a href="dream.html#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h2>Billetes Disponibles</h2>
+        <p style="color:#aaa; margin-bottom:40px;">Trayecto seleccionado en servicio VIP Privado:</p>
+        
+        <div id="resultados-lista">
+            <div class="ticket-card oculto">
+                <div>
+                    <h3 style="margin:0;"><span id="txt-origen">Huércal-Overa</span> ➔ <span id="txt-destino">Madrid</span></h3>
+                    <p style="margin:5px 0 0; color:#ccc;">Salida: 08:30 | Llegada: 14:00 (Servicio Directo)</p>
+                </div>
+                <button class="btn-comprar" onclick="abrirPago('08:30')">Reservar Billete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pago" class="modal-pago">
+        <div class="modal-content">
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-top:0;">Pasarela de Pago Segura</h3>
+            <p id="resumen-modal" style="color:#ccc; margin-bottom:30px;"></p>
+            
+            <form id="formulario-simulado" onsubmit="confirmarPago(event)">
+                <input type="text" placeholder="Nombre del Titular" required style="width:90%; padding:10px; margin-bottom:15px; background:#222; border:1px solid var(--oro); color:white;">
+                <input type="text" placeholder="Número de Tarjeta (Simulado)" required style="width:90%; padding:10px; margin-bottom:15px; background:#222; border:1px solid var(--oro); color:white;">
+                <div style="display:flex; justify-content:space-between; width:95%; margin:0 auto;">
+                    <input type="text" placeholder="MM/AA" required style="width:40%; padding:10px; margin-bottom:20px; background:#222; border:1px solid var(--oro); color:white;">
+                    <input type="text" placeholder="CVV" required style="width:40%; padding:10px; margin-bottom:20px; background:#222; border:1px solid var(--oro); color:white;">
+                </div>
+                
+                <div style="display:flex; justify-content: space-around; margin-top:10px;">
+                    <button type="button" onclick="cerrarPago()" style="background:transparent; border:1px solid #ff4444; color:#ff4444; padding:10px 20px; cursor:pointer;">Cancelar</button>
+                    <button type="submit" id="btn-final-pagar" class="btn-comprar">Confirmar Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <div class="footer-column">
+            <h3>DREAMBUS S.L.</h3>
+            <p><b>Sede Operativa:</b> C/ Pedro Martínez Fernández, 23</p>
+            <p>04693 Huércal-Overa (Almería)</p>
+        </div>
+    </footer>
+
+    <script>
+        let precioActualGlobal = "33.21€";
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('mostrar');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.oculto').forEach((el) => observador.observe(el));
+        });
+
+        const modal = document.getElementById('modal-pago');
+
+        function abrirPago(hora) {
+            const origen = document.getElementById('txt-origen').textContent;
+            const destino = document.getElementById('txt-destino').textContent;
+            document.getElementById('resumen-modal').textContent = `${origen} a ${destino} (${hora})`;
+            document.getElementById('btn-final-pagar').textContent = `Pagar ${precioActualGlobal}`;
+            modal.classList.add('activo');
+        }
+
+        function cerrarPago() {
+            // CORREGIDO: .classList.remove en lugar de .remove() para que el modal no sea borrado del DOM
+            modal.classList.remove('activo');
+            document.getElementById('formulario-simulado').reset(); 
+        }
+
+        function confirmarPago(evento) {
+            evento.preventDefault(); 
+            alert("¡TRANSACCIÓN APROBADA!\n\nTu reserva en Dreambus se ha completado con éxito.\n\n¡Gracias por elegir la experiencia Premium!");
+            cerrarPago();
+            // CORREGIDO: Redirección profesional a la página principal real del sitio
+            window.location.href = "dream.html";
+        }
+    </script>
+</body>
+</html>

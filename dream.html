@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreambus | Despierta en tu destino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-brillante: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-marmol-negro-diseno-interiores-abstracto_24076-474.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--oro);
+        }
+
+        h1, h2, h3, h4, p, a, input, button, span, select {
+            color: var(--oro) !important;
+        }
+
+        header {
+            border-bottom: 1px solid var(--oro);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-pequeno {
+            height: 80px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            margin: 0 !important;
+            font-size: 1.8rem !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--oro-brillante);
+            color: white !important;
+        }
+
+        .ad-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .ad-content {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            border: 2px solid var(--oro);
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            background: #000;
+        }
+
+        #promo-video {
+            width: 100%;
+            display: block;
+            border-radius: 3px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--oro);
+            border-radius: 5px;
+            padding: 8px 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10000;
+        }
+
+        .close-btn:hover {
+            background: var(--oro);
+            color: black !important;
+        }
+
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("img/autobus.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid var(--oro);
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1800px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-wrapper {
+            position: relative;
+            width: 100%;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+            overflow: hidden;
+        }
+
+        #sliderImagen {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.2s ease; 
+            opacity: 1;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 16px;
+            font-weight: bold;
+            font-size: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #D4AF37;
+            border-radius: 50%;
+            user-select: none;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .prev { left: 20px; } 
+        .next { right: 20px; }
+
+        .prev:hover, .next:hover {
+            background-color: #D4AF37;
+            color: black !important;
+        }
+
+        .search-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            margin: -50px auto 0;
+            width: 80%;
+            max-width: 1000px;
+            border: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 20;
+        }
+
+        .search-bar input, .search-bar select {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--oro);
+            padding: 12px;
+            border-radius: 3px;
+            width: 25%;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .search-bar select option {
+            background: #111;
+            color: var(--oro);
+        }
+
+        .search-bar select option:disabled {
+            color: rgba(212, 175, 55, 0.4) !important;
+        }
+
+        .search-bar button {
+            background: var(--oro);
+            color: black !important;
+            border: 1px solid var(--oro);
+            font-weight: bold;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            width: 20%;
+        }
+
+        .search-bar button:hover {
+            background: white;
+            border-color: white;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin: 80px 0 40px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 10% 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 25px;
+            text-align: center;
+            transition: 0.4s;
+            text-decoration: none;
+        }
+
+        .card:hover {
+            border-color: var(--oro);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .icon-service {
+            width: 65px !important;
+            height: 65px !important;
+            margin: 0 auto 15px;
+            object-fit: contain !important;
+            border: none !important;
+        }
+
+        .testimonios-section {
+            padding: 40px 10% 80px;
+            background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.05));
+        }
+
+        .testimonio-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-left: 4px solid var(--oro);
+            padding: 30px;
+            text-align: left;
+            border-radius: 0 5px 5px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .estrellas {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .autor {
+            font-style: italic;
+            font-weight: bold;
+            margin-top: 20px;
+            display: block;
+        }
+
+        .oculto {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .whatsapp-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--oro);
+            color: black !important;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            z-index: 10000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-flotante:hover {
+            transform: scale(1.15);
+            background-color: white;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.6);
+        }
+
+        footer {
+            padding: 60px 10%;
+            background: rgba(0,0,0,0.95);
+            border-top: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-column { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+   <div id="video-ad-overlay" class="ad-overlay">
+        <div class="ad-content">
+            <button id="close-ad-btn" class="close-btn">Saltar Anuncio &#10006;</button>
+            <video id="promo-video" autoplay controls playsinline>
+                <source src="img/anuncio.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="img/logotipo.jpeg" alt="Dreambus Logo" class="logo-pequeno">
+            <h1>DREAMBUS</h1>
+        </div>
+        <nav>
+            <a href="dream.html" class="activo">Inicio</a>
+            <a href="dream.html#servicios">Servicios</a>
+            <a href="destinos.html">Destinos</a>
+            <a href="nuestra-flota.html">Nuestra Flota</a>
+            <a href="quienes somos.html">Quiénes Somos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>DESPIERTA EN TU DESTINO</h2>
+    </section>
+
+    <div class="carousel-container">
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <div class="slide-wrapper">
+            <img id="sliderImagen" src="img/horarios.png" alt="Slider">
+        </div>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <form action="resultados.html" method="GET" class="search-bar">
+        <select name="origen" required title="Selecciona el origen">
+            <option value="" disabled selected>📍 Origen</option>
+            <option value="Huércal-Overa">Huércal-Overa</option>
+            <option value="Madrid">Madrid</option>
+            <option value="Sevilla">Sevilla</option>
+            <option value="Barcelona">Barcelona</option>
+            <option value="Almería">Almería</option>
+        </select>
+
+        <select name="destino" required title="Selecciona el destino">
+            <option value="" disabled selected>📍 Destino</option>
+            <option value="Madrid">Madrid</option>
+            <option value="Sevilla">Sevilla</option>
+            <option value="Barcelona">Barcelona</option>
+            <option value="Santiago de Compostela">Santiago de Compostela</option>
+            <option value="Huércal-Overa">Huércal-Overa</option>
+        </select>
+
+        <input type="date" name="fecha" title="Selecciona tu fecha" required>
+        <button type="submit">BUSCAR PASAJES</button>
+    </form>
+
+    <h2 id="servicios" class="section-title oculto">Experiencia Premium</h2>
+    <div class="grid-container">
+        <div class="card oculto">
+            <img src="img/wifi.png" class="icon-service" alt="Wifi">
+            <h3>Conexión Premium</h3>
+            <p>WiFi de alta velocidad durante todo tu trayecto.</p>
+        </div>
+        <div class="card oculto">
+            <img src="img/asientos.jpg" class="icon-service" alt="Asientos">
+            <h3>Asientos VIP</h3>
+            <p>Reclinación total y cuero seleccionado para su confort.</p>
+        </div>
+        <div class="card oculto">
+            <img src="img/segueidad.png" class="icon-service" alt="Seguridad">
+            <h3>Seguridad Máxima</h3>
+            <p>Monitoreo GPS 24/7 y conductores certificados.</p>
+        </div>
+        <div class="card oculto">
+            <img src="img/pago seguro.png" class="icon-service" alt="Pagos">
+            <h3>Pago Seguro</h3>
+            <p>Transacciones cifradas con los más altos estándares.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title oculto">Nuestra Historia</h2>
+    <div class="grid-container" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto 40px;">
+        <div class="card oculto" style="text-align: center; padding: 40px;">
+            <h3>Pasión por el Viaje VIP</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; max-width: 600px; margin: 0 auto 30px;">
+                Dreambus nace de la visión de transformar los trayectos de larga distancia en una experiencia de puro confort y exclusividad. Queremos que el viaje sea tan placentero como el propio destino.
+            </p>
+            <a href="quienes somos.html" style="display: inline-block; padding: 12px 30px; text-decoration: none; text-transform: uppercase; font-weight: bold; border-radius: 3px; background: var(--oro); color: black !important; transition: 0.4s;">
+                Conoce a nuestro equipo →
+            </a>
+        </div>
+    </div>
+
+    <h2 id="destinos" class="section-title oculto">Nuestras Rutas</h2>
+    <div class="grid-container">
+        <a href="precios.html" target="_blank" class="card oculto">
+            <img src="img/sevilla.jpg" alt="Sevilla">
+            <h3>SEVILLA</h3>
+            <p>Conexión directa desde Huércal-Overa. Ver tarifas →</p>
+        </a>
+        <a href="precios.html" target="_blank" class="card oculto">
+            <img src="img/santiago.jpg" alt="Santiago de compostela">
+            <h3>SANTIAGO DE COMPOSTELA</h3>
+            <p>Rutas especiales de larga distancia. Ver tarifas →</p>
+        </a>
+        <a href="precios.html" target="_blank" class="card oculto">
+            <img src="img/madrid.jpg" alt="Madrid">
+            <h3>MADRID</h3>
+            <p>Conexión directa desde Huércal-Overa. Ver tarifas →</p>
+        </a>
+        <a href="precios.html" target="_blank" class="card oculto">
+            <img src="img/barcelona.jpg" alt="Barcelona">
+            <h3>BARCELONA</h3>
+            <p>Rutas especiales de larga distancia. Ver tarifas →</p>
+        </a>
+    </div>
+
+    <h2 id="flota" class="section-title oculto">Nuestra Flota</h2>
+    <div class="grid-container">
+        <div class="card oculto">
+            <img src="img/foto1.jpeg" alt="Diseño Exterior Dreambus">
+            <h3>Diseño Imponente</h3>
+            <p>Aerodinámica y elegancia en el exterior para garantizar viajes silenciosos.</p>
+        </div>
+        <div class="card oculto">
+            <img src="img/foto2.jpeg" alt="Interior VIP">
+            <h3>Interiores de Lujo</h3>
+            <p>Ambiente climatizado, iluminación LED relajante y pasillos amplios.</p>
+        </div>
+        <div class="card oculto">
+            <img src="img/foto3.jpeg" alt="Asientos Premium">
+            <h3>Máximo Confort</h3>
+            <p>Asientos ergonómicos tipo cama con acabados en materiales premium.</p>
+        </div>
+    </div>
+
+    <section class="testimonios-section">
+        <h2 class="section-title oculto">El Club Dreambus</h2>
+        <div class="grid-container">
+            <div class="testimonio-card oculto">
+                <div class="estrellas">★★★★★</div>
+                <p>"Un viaje a Madrid espectacular. El asiento es literalmente una cama y el WiFi excelente."</p>
+                <span class="autor">- Carlos M.</span>
+            </div>
+            <div class="testimonio-card oculto">
+                <div class="estrellas">★★★★★</div>
+                <p>"Atención de lujo desde que subes al bus. El trayecto fue súper silencioso."</p>
+                <span class="autor">- Elena G.</span>
+            </div>
+            <div class="testimonio-card oculto">
+                <div class="estrellas">★★★★★</div>
+                <p>"No tiene absolutamente nada que ver con un autobús normal. Primera clase total."</p>
+                <span class="autor">- Javier R.</span>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/34600000000" class="whatsapp-flotante" target="_blank" title="Contacta con Dreambus VIP">✆</a>
+
+    <footer id="contacto">
+        <div class="footer-column">
+            <h3>DREAMBUS S.L.</h3>
+            <p><b>Sede Operativa:</b> C/ Pedro Martínez Fernández, 23</p>
+            <p>04693 Huércal-Overa (Almería)</p>
+            <p><b>Administradoras:</b> Paula García y Gabriela Belmonte</p>
+        </div>
+        <div class="footer-column">
+            <h4>Información Legal</h4>
+            <p>NIF: B-04876543</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentIdx = 0;
+        const imagenes = [
+            { src: "img/horarios.png" },
+            { src: "img/logo.png" },
+            { src: "img/A%20BORDO.png" } 
+        ];
+
+        function moveSlide(direction) {
+            currentIdx += direction;
+            if (currentIdx >= imagenes.length) currentIdx = 0;
+            if (currentIdx < 0) currentIdx = imagenes.length - 1;
+
+            const imgElement = document.getElementById('sliderImagen');
+            imgElement.style.opacity = 0;
+            setTimeout(() => {
+                imgElement.src = imagenes[currentIdx].src;
+                imgElement.style.opacity = 1;
+            }, 200);
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const adOverlay = document.getElementById('video-ad-overlay');
+            const video = document.getElementById('promo-video');
+            const closeBtn = document.getElementById('close-ad-btn');
+
+            function closeAd() {
+                adOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    adOverlay.style.display = 'none';
+                    video.pause(); 
+                    video.currentTime = 0;
+                }, 500); 
+            }
+
+            video.addEventListener('ended', closeAd);
+            closeBtn.addEventListener('click', closeAd);
+
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('mostrar');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.oculto').forEach((el) => observador.observe(el));
+        });
+    </script>
+</body>
+</html>

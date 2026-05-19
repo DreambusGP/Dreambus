@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos Premium | Dreambus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-brillante: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-marmol-negro-diseno-interiores-abstracto_24076-474.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+
+        h1, h2, h3, p, span, a { color: var(--oro); }
+
+        /* ENCABEZADO */
+        header {
+            border-bottom: 1px solid var(--oro);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-wrapper { display: flex; align-items: center; gap: 12px; }
+        .logo-pequeno { height: 80px; width: auto; border-radius: 4px; }
+        
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            margin: 0 !important;
+            font-size: 1.8rem !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--oro-brillante);
+            color: white !important;
+        }
+
+        /* TÍTULO DE LA PÁGINA */
+        .header-destinos {
+            padding: 60px 20px 20px;
+        }
+
+        .header-destinos h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 60px;
+        }
+
+        /* DISEÑO DE CADA CIUDAD */
+        .destino-seccion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin: 0 auto 60px;
+            max-width: 1100px;
+            padding: 40px;
+            border-radius: 8px;
+            gap: 40px;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .destino-seccion:hover {
+            border-color: var(--oro);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Las secciones pares tienen el video a la izquierda y el texto a la derecha */
+        .destino-seccion:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .destino-texto {
+            flex: 1;
+            text-align: left;
+        }
+
+        .destino-texto h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-top: 0;
+            color: var(--oro-brillante) !important;
+            border-bottom: 2px solid var(--oro);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .destino-texto p {
+            color: #ddd !important;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-viajar {
+            background: transparent;
+            color: var(--oro) !important;
+            border: 1px solid var(--oro);
+            padding: 10px 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: 0.4s;
+            display: inline-block;
+        }
+
+        .btn-viajar:hover {
+            background: var(--oro);
+            color: black !important;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        .destino-video {
+            flex: 1.2;
+            border: 2px solid var(--oro);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            background: #000;
+        }
+
+        .destino-video iframe {
+            width: 100%;
+            aspect-ratio: 16/9; /* Mantiene la proporción perfecta del video */
+            border: none;
+            display: block;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            padding: 60px 10%;
+            background: rgba(0,0,0,0.95);
+            border-top: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .footer-column { margin-bottom: 20px; }
+
+        /* ANIMACIÓN AL BAJAR */
+        .oculto {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="F:\dreambus\logotipo.jpeg" alt="Dreambus Logo" class="logo-pequeno">
+            <h1>DREAMBUS</h1>
+        </div>
+        <nav>
+            <a href="dream.html">Inicio</a>
+            <a href="dream.html#servicios">Servicios</a>
+            <a href="destinos.html" class="activo">Destinos</a>
+			<a href="nuestra_flota.html">Nuestra Flota</a> 
+            <a href="quienes somos.html">Quiénes Somos</a>
+            <a href="dream.html#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="header-destinos">
+        <h2 class="oculto">Explora Nuestras Rutas</h2>
+        <p class="subtitulo oculto">Descubre la belleza de España viajando en Primera Clase.</p>
+    </div>
+
+    <div class="destino-seccion oculto">
+        <div class="destino-texto">
+            <h3>Madrid</h3>
+            <p>Sumérgete en la elegancia de la capital española. Disfruta de la vibrante Gran Vía, la majestuosidad del Palacio Real y una oferta cultural inigualable. Nuestro servicio directo te deja en el corazón de Madrid con el máximo confort y descanso garantizado.</p>
+            <a href="precios.html" class="btn-viajar">Ver Tarifas y Horarios</a>
+        </div>
+      <div class="destino-video">
+            
+            <video controls autoplay muted loop playsinline style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border: none; display: block;">
+                <source src="img\MADRID (ES).mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+
+        </div>
+    </div>
+    </div>
+
+    <div class="destino-seccion oculto">
+        <div class="destino-texto">
+            <h3>Barcelona</h3>
+            <p>La ciudad donde el arte inconfundible de Gaudí se encuentra con la brisa del Mediterráneo. Descubre la majestuosa Sagrada Familia, pasea por el Barrio Gótico y vive la vanguardia europea llegando totalmente relajado tras tu viaje VIP nocturno.</p>
+            <a href="precios.html" class="btn-viajar">Ver Tarifas y Horarios</a>
+        </div>
+        <div class="destino-video">
+            
+            <video controls autoplay muted loop playsinline style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border: none; display: block;">
+                <source src= "img\Barcelona in 4K.mp4"type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+
+        </div>
+    </div>
+
+    <div class="destino-seccion oculto">
+        <div class="destino-texto">
+            <h3>Sevilla</h3>
+            <p>El color, el arte y la pasión del sur te esperan. Un destino lleno de magia inolvidable, desde la imponente Giralda hasta la espectacular Plaza de España. Llega descansado en nuestros asientos reclinables para disfrutar de su increíble gastronomía.</p>
+            <a href="precios.html" class="btn-viajar">Ver Tarifas y Horarios</a>
+        </div>
+		<div class="destino-video">
+            
+            <video controls autoplay muted loop playsinline style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border: none; display: block;">
+                <source src= "img\SEVILLA EN PRIMAVERA. 4K Ronin s.mp4"
+				type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+
+        </div>
+       
+    </div>
+
+    <div class="destino-seccion oculto">
+        <div class="destino-texto">
+            <h3>Santiago de Compostela</h3>
+            <p>El final perfecto para cualquier camino. Una ciudad histórica hecha de piedra antigua y rodeada del misticismo gallego. Descubre la inmensidad de su Catedral viajando desde la comodidad de nuestros autobuses de larga distancia.</p>
+            <a href="precios.html" class="btn-viajar">Ver Tarifas y Horarios</a>
+        </div>
+     	<div class="destino-video">
+            
+            <video controls autoplay muted loop playsinline style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border: none; display: block;">
+                <source src= "img\SANTIAGO DE COMPOSTELA  IN 4K - Sony A7S3 - CINEMATIC VIDEO (1).mp4"
+				type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <div class="footer-column">
+            <h3>DREAMBUS S.L.</h3>
+            <p><b>Sede Operativa:</b> C/ Pedro Martínez Fernández, 23</p>
+            <p>04693 Huércal-Overa (Almería)</p>
+            <p><b>Administradoras:</b> Paula García y Gabriela Belmonte</p>
+        </div>
+        <div class="footer-column">
+            <h4>Información Legal</h4>
+            <p>NIF: B-04876543</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada, index) => {
+                    if (entrada.isIntersecting) {
+                        setTimeout(() => {
+                            entrada.target.classList.add('mostrar');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.oculto').forEach((el) => observador.observe(el));
+        });
+    </script>
+</body>
+</html>

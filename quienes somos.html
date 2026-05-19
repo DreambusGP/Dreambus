@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos | Dreambus VIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-brillante: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-textura-marmol-negro-diseno-interiores-abstracto_24076-474.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--oro);
+        }
+
+        h1, h2, h3, h4, p, a, span {
+            color: var(--oro) !important;
+        }
+
+        header {
+            border-bottom: 1px solid var(--oro);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-pequeno {
+            height: 80px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            margin: 0 !important;
+            font-size: 1.8rem !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--oro-brillante);
+            color: white !important;
+        }
+
+        .hero-sub {
+            height: 30vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("E:/dreambus/autobus.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid var(--oro);
+        }
+
+        .hero-sub h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .content-section {
+            padding: 60px 15%;
+            background: rgba(0, 0, 0, 0.8);
+            margin: 40px auto;
+            max-width: 1000px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
+            border-radius: 5px;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: justify;
+            font-weight: 300;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            text-align: center;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            border-color: var(--oro);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .team-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff !important;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* CLASES PARA ANIMACIÓN */
+        .oculto {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 60px 10%;
+            background: rgba(0,0,0,0.95);
+            border-top: 1px solid var(--oro);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 80px;
+        }
+
+        .footer-column { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="F:\dreambus\logotipo.jpeg" alt="Dreambus Logo" class="logo-pequeno">
+            <h1>DREAMBUS</h1>
+        </div>
+        <nav>
+             <a href="dream.html">Inicio</a>
+            <a href="dream.html#servicios">Servicios</a>
+            <a href="destinos.html">Destinos</a>
+			<a href="nuestra-flota.html" >Nuestra Flota</a> 
+            <a href="quienes somos.html"class="activo">Quiénes Somos</a>
+            <a href="dream.html#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero-sub">
+        <h2>NUESTRA ESENCIA</h2>
+    </section>
+
+    <main class="content-section oculto">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <p>
+            Somos Paula García y Gabriela Belmonte, fundadoras de Dreambus.
+Creamos Dreambus con una idea clara: 
+        <p>
+            transformar los viajes largos por carretera en una experiencia cómoda, moderna y diferente. Queríamos ofrecer algo que actualmente apenas existe en España: autobuses cama premium donde viajar no sea una obligación, sino parte del viaje.
+          Nuestra empresa nace en Huércal-Overa (Almería) con el objetivo de conectar ciudades de toda España mediante un servicio innovador, seguro y pensado para el descanso y la comodidad del pasajero.
+		  Creemos que viajar de noche puede convertirse en la mejor forma de aprovechar el tiempo: descansar durante el trayecto y despertar directamente en tu destino.
+        </p>
+
+        <hr style="border: 0; border-top: 1px solid rgba(212, 175, 55, 0.3); margin: 50px 0;">
+
+    <h2 class="section-title">Liderazgo Exclusivo</h2>
+<p style="text-align: center;">El alma de Dreambus está impulsada por una gestión comprometida con la excelencia y la atención al más mínimo detalle.</p>
+
+<!-- NUEVA FOTO DE LIDERAZGO / EQUIPO -->
+<div style="text-align: center; margin: 30px auto 40px; max-width: 100%; padding: 0 10px;">
+    <img src="F:\somos.jpeg" alt="Equipo Directivo Dreambus" style="width: 100%; height: 650px; object-fit: cover; border: 1px solid var(--oro); box-shadow: 0 0 25px rgba(212, 175, 55, 0.2); border-radius: 4px;">
+</div>
+
+<div class="team-container">
+    <div class="team-card oculto">
+        <h3>Gabriela Belmonte</h3>
+        <span class="role">Administradora Co-Fundadora</span>
+        <p style="font-size: 0.95rem; text-align: center;">Encargada de la visión estratégica y la optimización de la experiencia VIP del pasajero a bordo.</p>
+    </div>
+    <div class="team-card oculto">
+        <h3>Paula García</h3>
+        <span class="role">Administradora Co-Fundadora</span>
+        <p style="font-size: 0.95rem; text-align: center;">Responsable de la excelencia operativa, logística de rutas y los más estrictos estándares de seguridad corporativa.</p>
+    </div>
+</div>
+<div class="oculto" style="text-align: center; margin: 60px auto 20px; max-width: 100%;">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 25px; letter-spacing: 2px;">El Equipo Detrás del Sueño</h3>
+    <img src="F:\equipo.png" alt="Equipo Completo Dreambus" style="width: 100%; max-width: 900px; height: auto; border: 1px solid var(--oro); box-shadow: 0 0 30px rgba(212, 175, 55, 0.25); border-radius: 4px;">
+</div>
+<p style="text-align: center; font-style: italic; opacity: 0.8; font-size: 1rem; margin-top: -15px; margin-bottom: 30px;">
+    "El gran equipo humano que transforma la carretera en una experiencia de cinco estrellas."
+</p>
+    </main>
+
+    <footer id="contacto">
+        <div class="footer-column">
+            <h3>DREAMBUS S.L.</h3>
+            <p><b>Sede Operativa:</b> C/ Pedro Martínez Fernández, 23</p>
+            <p>04693 Huércal-Overa (Almería)</p>
+            <p><b>Administradoras:</b> Paula García y Gabriela Belmonte</p>
+        </div>
+        <div class="footer-column">
+            <h4>Información Legal</h4>
+            <p>NIF: B-04876543</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('mostrar');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const elementosOcultos = document.querySelectorAll('.oculto');
+            elementosOcultos.forEach((el) => observador.observe(el));
+        });
+    </script>
+</body>
+</html>
